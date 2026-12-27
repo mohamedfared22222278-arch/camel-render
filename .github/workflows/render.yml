@@ -1,0 +1,59 @@
+name: render-camel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  shot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri > /dev/null
+          curl -sL -o /tmp/blender.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+          /tmp/blender-5.2.2-linux-x64/blender --version | head -1
+      - name: Render shot ${{ matrix.shot }}
+        env:
+          ONLY_SHOT: ${{ matrix.shot }}
+          SKIP_VIDEO: "1"
+        run: /tmp/blender-5.2.2-linux-x64/blender -b --python scripts/studio.py -- draft story.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-${{ matrix.shot }}
+          path: frames_draft/
+          retention-days: 3
+  assemble:
+    needs: shot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri > /dev/null
+          curl -sL -o /tmp/blender.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shot-*
+          merge-multiple: true
+          path: frames_draft
+      - name: Assemble video
+        run: |
+          find frames_draft -name '*.png' | wc -l
+          /tmp/blender-5.2.2-linux-x64/blender -b --python scripts/studio.py -- draft story.json
+          ls -la draft.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: camel-video
+          path: draft.mp4
+          retention-days: 7

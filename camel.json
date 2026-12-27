@@ -1,0 +1,90 @@
+{
+ "name": "Camel",
+ "body": {
+  "length": 0.72,
+  "back": [
+   0.16,
+   0.115
+  ],
+  "middle": [
+   0.185,
+   0.135
+  ],
+  "front": [
+   0.19,
+   0.125
+  ],
+  "hump": 0.17,
+  "hump_at": 0.52,
+  "hump_wide": 0.2
+ },
+ "neck": {
+  "length": 0.42,
+  "angle": 52,
+  "thick": [
+   0.105,
+   0.065
+  ],
+  "curve": -0.55
+ },
+ "head": {
+  "length": 0.3,
+  "size": 0.065,
+  "width": 0.055,
+  "angle": -18,
+  "snout": 0.55,
+  "snout_size": 0.038
+ },
+ "legs": {
+  "count": 4,
+  "length": 0.58,
+  "top": 0.065,
+  "knee": 0.035,
+  "low": 0.024,
+  "foot": 0.055,
+  "foot_length": 0.1,
+  "foot_height": 0.03,
+  "style": "flat",
+  "spread": 0.08,
+  "bend": 0.35
+ },
+ "tail": {
+  "length": 0.3,
+  "angle": -72,
+  "thick": [
+   0.02,
+   0.012
+  ],
+  "curve": 0.1
+ },
+ "ears": {
+  "size": 0.05,
+  "shape": "round",
+  "wide": 0.4,
+  "out": 55,
+  "at": 0.18,
+  "angle": 40
+ },
+ "eyes": {
+  "size": 0.016,
+  "at": 0.32,
+  "angle": 65
+ },
+ "fat": {
+  "where": "hump",
+  "size": 0.03
+ },
+ "eye_color": "#2a1a08",
+ "coat": {
+  "kind": "fur",
+  "length": 0.028,
+  "count": 4000,
+  "back": "#b98a52",
+  "side": "#c79a5f",
+  "belly": "#e0c08a",
+  "longer": {
+   "neck": 1.5,
+   "back": 1.3
+  }
+ }
+}

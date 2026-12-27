@@ -1,0 +1,120 @@
+{
+ "title": "Build a camel",
+ "animal": "camel",
+ "place": "desert",
+ "size": [
+  720,
+  1280
+ ],
+ "shots": [
+  {
+   "line": "You build an animal to cross the desert, but the sand swallows its feet.",
+   "seconds": 4.2,
+   "camera": {
+    "view": "whole",
+    "move": "in"
+   },
+   "do": [
+    {
+     "sink": 0.7,
+     "on": "swallows",
+     "over": 1.2
+    }
+   ]
+  },
+  {
+   "line": "So you give it wide, soft feet that float on top.",
+   "seconds": 3.4,
+   "camera": {
+    "view": "feet",
+    "move": "around"
+   },
+   "do": [
+    {
+     "sink": 0,
+     "on": "float",
+     "over": 1.0
+    },
+    {
+     "add": "feet",
+     "on": "wide"
+    }
+   ]
+  },
+  {
+   "line": "But there is no food for weeks, so you pack its fat into one giant hump.",
+   "seconds": 5.2,
+   "camera": {
+    "view": "hump",
+    "move": "around"
+   },
+   "do": [
+    {
+     "add": "muscles",
+     "t": 0.1
+    },
+    {
+     "add": "fat",
+     "on": "pack"
+    }
+   ]
+  },
+  {
+   "line": "Then a sandstorm hits, so you give it nostrils that slam shut and lashes like a curtain.",
+   "seconds": 5.6,
+   "camera": {
+    "view": "face",
+    "move": "in"
+   },
+   "do": [
+    {
+     "wind": 1,
+     "on": "sandstorm",
+     "over": 0.6
+    },
+    {
+     "head": "down",
+     "on": "shut",
+     "over": 0.6
+    }
+   ]
+  },
+  {
+   "line": "And the sun is still cooking it, so you wrap it in thick fur that keeps the heat out.",
+   "seconds": 5.8,
+   "camera": {
+    "view": "whole",
+    "move": "rise"
+   },
+   "do": [
+    {
+     "wind": 0.2
+    },
+    {
+     "head": "ahead",
+     "over": 0.5
+    },
+    {
+     "add": "coat",
+     "on": "wrap"
+    }
+   ]
+  },
+  {
+   "line": "That's a camel. Built for the desert, one problem at a time.",
+   "seconds": 4.0,
+   "camera": {
+    "view": "side",
+    "move": "around",
+    "turn": -14
+   },
+   "do": [
+    {
+     "head": "right",
+     "on": "camel",
+     "over": 0.7
+    }
+   ]
+  }
+ ]
+}
