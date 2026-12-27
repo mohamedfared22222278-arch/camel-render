@@ -3,13 +3,14 @@
  "animal": "camel",
  "place": "desert",
  "size": [
-  720,
-  1280
+  1080,
+  1920
  ],
+ "captions": false,
  "shots": [
   {
-   "line": "You build an animal to cross the desert, but the sand swallows its feet.",
-   "seconds": 4.2,
+   "line": "انت بتبني حيوان في الصحرا، أول مشكلة: الرمل بيغرق رجله مع كل خطوة.",
+   "seconds": 4.97,
    "camera": {
     "view": "whole",
     "move": "in"
@@ -17,14 +18,14 @@
    "do": [
     {
      "sink": 0.7,
-     "on": "swallows",
+     "t": 1.5,
      "over": 1.2
     }
    ]
   },
   {
-   "line": "So you give it wide, soft feet that float on top.",
-   "seconds": 3.4,
+   "line": "تحلها برجلين عريضة، فتعيش فوق الرمل… بس دلوقتي لازم جسمه يشيل نفسه من غير ما ينهك.",
+   "seconds": 5.85,
    "camera": {
     "view": "feet",
     "move": "around"
@@ -32,18 +33,18 @@
    "do": [
     {
      "sink": 0,
-     "on": "float",
+     "t": 0.5,
      "over": 1.0
     },
     {
      "add": "feet",
-     "on": "wide"
+     "t": 0.3
     }
    ]
   },
   {
-   "line": "But there is no food for weeks, so you pack its fat into one giant hump.",
-   "seconds": 5.2,
+   "line": "فتدي له سنام يخزن دهون يطلّع منها طاقة وقت الجوع والعطش… بس ده يخليه محتاج توفير مية أكتر.",
+   "seconds": 6.43,
    "camera": {
     "view": "hump",
     "move": "around"
@@ -55,13 +56,34 @@
     },
     {
      "add": "fat",
-     "on": "pack"
+     "t": 1.2
     }
    ]
   },
   {
-   "line": "Then a sandstorm hits, so you give it nostrils that slam shut and lashes like a curtain.",
-   "seconds": 5.6,
+   "line": "فتخليه يشرب كمية كبيرة بسرعة لما يلاقي مية… بس يبقى لازم يتحمى من العاصفة الرملية.",
+   "seconds": 6.18,
+   "camera": {
+    "view": "whole",
+    "move": "around",
+    "turn": -14
+   },
+   "do": [
+    {
+     "head": "down",
+     "t": 1.0,
+     "over": 0.8
+    },
+    {
+     "head": "ahead",
+     "t": 4.5,
+     "over": 0.6
+    }
+   ]
+  },
+  {
+   "line": "فتقفل مناخيره وتعمل رموش تحرس عينه من التراب… بس لسه الحر خانق.",
+   "seconds": 5.22,
    "camera": {
     "view": "face",
     "move": "in"
@@ -69,22 +91,23 @@
    "do": [
     {
      "wind": 1,
-     "on": "sandstorm",
+     "t": 0.3,
      "over": 0.6
     },
     {
      "head": "down",
-     "on": "shut",
+     "t": 1.5,
      "over": 0.6
     }
    ]
   },
   {
-   "line": "And the sun is still cooking it, so you wrap it in thick fur that keeps the heat out.",
-   "seconds": 5.8,
+   "line": "فتلبسه فرو سميك يزبط العزل، ووقتها تفهم إنك مش بتبني حيوان عادي… ده الجمل، ابعته لحد لازم يعرف إن الصحرا نفسها هي اللي اتغلبت.",
+   "seconds": 9.91,
    "camera": {
-    "view": "whole",
-    "move": "rise"
+    "view": "side",
+    "move": "around",
+    "turn": -14
    },
    "do": [
     {
@@ -96,22 +119,11 @@
     },
     {
      "add": "coat",
-     "on": "wrap"
-    }
-   ]
-  },
-  {
-   "line": "That's a camel. Built for the desert, one problem at a time.",
-   "seconds": 4.0,
-   "camera": {
-    "view": "side",
-    "move": "around",
-    "turn": -14
-   },
-   "do": [
+     "t": 0.5
+    },
     {
      "head": "right",
-     "on": "camel",
+     "t": 6.5,
      "over": 0.7
     }
    ]
