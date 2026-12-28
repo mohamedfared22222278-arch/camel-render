@@ -1,0 +1,23 @@
+name: stills
+on: workflow_dispatch
+jobs:
+  still:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri > /dev/null
+          curl -sL -o /tmp/blender.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+      - run: /tmp/blender-5.2.2-linux-x64/blender -b --python scripts/studio.py -- still story.json ${{ matrix.shot }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: still-${{ matrix.shot }}
+          path: stills/
+          retention-days: 3

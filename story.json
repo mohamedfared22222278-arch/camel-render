@@ -65,19 +65,18 @@
    "seconds": 6.18,
    "camera": {
     "view": "whole",
-    "move": "around",
-    "turn": -14
+    "move": "in"
    },
    "do": [
     {
-     "head": "down",
-     "t": 1.0,
-     "over": 0.8
+     "head": "low",
+     "t": 0.6,
+     "over": 1.0
     },
     {
      "head": "ahead",
-     "t": 4.5,
-     "over": 0.6
+     "t": 4.8,
+     "over": 0.7
     }
    ]
   },
@@ -90,13 +89,12 @@
    },
    "do": [
     {
-     "wind": 1,
-     "t": 0.3,
-     "over": 0.6
+     "add": "coat",
+     "t": 0.2
     },
     {
-     "head": "down",
-     "t": 1.5,
+     "wind": 1,
+     "t": 0.3,
      "over": 0.6
     }
    ]
@@ -112,14 +110,6 @@
    "do": [
     {
      "wind": 0.2
-    },
-    {
-     "head": "ahead",
-     "over": 0.5
-    },
-    {
-     "add": "coat",
-     "t": 0.5
     },
     {
      "head": "right",

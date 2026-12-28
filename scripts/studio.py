@@ -189,6 +189,20 @@ class Studio:
         c.clip_start, c.clip_end = .02, 400
         P = s.a.skinP
         s.lo, s.hi = P.min(0), P.max(0)
+
+        # extras: drinking pool + eyelashes
+        def mat(name, col, rough=.3):
+            m=bpy.data.materials.new(name); m.use_nodes=True
+            bsdf=m.node_tree.nodes["Principled BSDF"]; bsdf.inputs["Base Color"].default_value=(*col,1); bsdf.inputs["Roughness"].default_value=rough
+            return m
+        bpy.ops.mesh.primitive_cylinder_add(radius=.27, depth=.03, location=(s.hi[0]-.02,0,.015))
+        s.water=bpy.context.object; s.water.scale=(1.3,.8,1); s.water.data.materials.append(mat("pool",(.05,.35,.75),.08))
+        s.lashes=[]
+        for p0,n0 in s.a.eye_at:
+            for a in range(7):
+                ang=-.9+a*.3
+                bpy.ops.mesh.primitive_cone_add(radius1=.0035, radius2=0, depth=.04, location=tuple(p0+n0*.02+np.array((np.sin(ang)*.015+.01,0,np.cos(ang)*.015-.032))))
+                o=bpy.context.object; o.rotation_euler=(ang*.7, -1.1, 0); o.data.materials.append(mat("lash",(.02,.01,.01),.6)); o.parent=s.root; s.lashes.append(o)
         print("animal ready:", ", ".join("%s %d" % q for q in s.a.count.items()), flush=True)
 
     def state(s, i, t):
@@ -269,7 +283,7 @@ class Studio:
         show("blood", flesh and g["blood"] > .02)
         show("frost", g["frost"] > .01)
         show("coat", c > 0)
-        show("coat_eyes", c > .95)
+        show("coat_eyes", True)
         show("coat_dark", c > .95)
         show("coat_feet", c > .95)
         for n in ("horns", "tusks", "beak"):
@@ -290,6 +304,9 @@ class Studio:
             A.fat_at(g["fat"])
         if g["frost"] > .01:
             A.frost_at(g["frost"])
+        s.water.hide_render = (i != 3)
+        s.water.scale=(1.3+.05*math.sin(clock*3),.8,1)
+        for o in s.lashes: o.hide_render = (i < 4)
         A.head(q["down"] + .06 * math.sin(clock * 1.1), q["side"] + .05 * math.sin(clock * .7 + 1))
         swim = "neck" not in s.shape.L
         s.root.rotation_euler = ((.010 if not swim else .05) * math.sin(clock * 1.3), (.006 if not swim else .035) * math.sin(clock * 1.7 + 1), (.012 if not swim else .06) * math.sin(clock * .9))
