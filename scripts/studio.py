@@ -195,13 +195,13 @@ class Studio:
             m=bpy.data.materials.new(name); m.use_nodes=True
             bsdf=m.node_tree.nodes["Principled BSDF"]; bsdf.inputs["Base Color"].default_value=(*col,1); bsdf.inputs["Roughness"].default_value=rough
             return m
-        bpy.ops.mesh.primitive_cylinder_add(radius=.27, depth=.03, location=(s.hi[0]-.02,0,.015))
+        bpy.ops.mesh.primitive_cylinder_add(radius=.27, depth=.03, location=(s.hi[0]-.28,0,.015))
         s.water=bpy.context.object; s.water.scale=(1.3,.8,1); s.water.data.materials.append(mat("pool",(.05,.35,.75),.08))
         s.lashes=[]
         for p0,n0 in s.a.eye_at:
             for a in range(7):
                 ang=-.9+a*.3
-                bpy.ops.mesh.primitive_cone_add(radius1=.0035, radius2=0, depth=.04, location=tuple(p0+n0*.02+np.array((np.sin(ang)*.015+.01,0,np.cos(ang)*.015-.032))))
+                bpy.ops.mesh.primitive_cone_add(radius1=.0022, radius2=0, depth=.04, location=tuple(p0+n0*.02+np.array((np.sin(ang)*.015+.01,0,np.cos(ang)*.012+.008))))
                 o=bpy.context.object; o.rotation_euler=(ang*.7, -1.1, 0); o.data.materials.append(mat("lash",(.02,.01,.01),.6)); o.parent=s.root; s.lashes.append(o)
         print("animal ready:", ", ".join("%s %d" % q for q in s.a.count.items()), flush=True)
 
